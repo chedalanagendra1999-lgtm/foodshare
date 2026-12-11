@@ -1,0 +1,5 @@
+node_modules/
+foodshare.db
+foodshare.db-wal
+foodshare.db-shm
+uploads/

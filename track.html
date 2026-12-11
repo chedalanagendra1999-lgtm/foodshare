@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Donation | FoodShare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="navbar scrolled">
+        <div class="nav-wrap">
+            <a class="brand" href="index.html">
+                <span class="brand-mark"><img class="brand-logo" src="assets/foodshare-logo.jpg" alt=""></span>
+                <span>Food<span>Share</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="donor.html">Donor</a>
+                <a href="ngo.html">NGO</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="admin.html">Admin</a>
+                <a class="active" href="track.html">Track</a>
+            </nav>
+            <a class="nav-cta" href="auth.html">Sign In <span>→</span></a>
+        </div>
+    </header>
+
+    <main class="portal-shell">
+        <div style="width:min(760px, 90%); margin:auto; display:flex; flex-direction:column; gap:20px;">
+            <section class="panel-card">
+                <span class="section-kicker">Step 6 Integration</span>
+                <h1 style="font-family:Manrope,sans-serif; font-size:32px; margin:6px 0 8px;">Live Donation Tracker</h1>
+                <p class="muted-text">Enter a tracking code (for example <code>FS-1001</code>, <code>FS-1003</code>, or <code>FS-1005</code>) to see real-time pickup and delivery milestones.</p>
+
+                <form id="trackForm" style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;">
+                    <input id="trackCodeInput" type="text" placeholder="Enter tracking code (e.g. FS-1003)" value="FS-1003"
+                        style="flex:1; min-width:220px; height:48px; border:1px solid var(--line); border-radius:8px; padding:0 14px;" required>
+                    <button type="submit" class="btn btn-primary">Track Donation <span>→</span></button>
+                </form>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+                    <button type="button" class="btn-ghost quick-code" data-code="FS-1001">FS-1001 (Available)</button>
+                    <button type="button" class="btn-ghost quick-code" data-code="FS-1002">FS-1002 (Requested)</button>
+                    <button type="button" class="btn-ghost quick-code" data-code="FS-1003">FS-1003 (Approved)</button>
+                    <button type="button" class="btn-ghost quick-code" data-code="FS-1004">FS-1004 (Picked Up)</button>
+                    <button type="button" class="btn-ghost quick-code" data-code="FS-1005">FS-1005 (Delivered)</button>
+                </div>
+            </section>
+
+            <section class="panel-card" id="trackResultCard"></section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <h2>Recent Donation History</h2>
+                    <span class="muted-text">Click any donation to inspect its QR pass &amp; live timeline</span>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Food &amp; Quantity</th>
+                                <th>Location</th>
+                                <th>Expiry</th>
+                                <th>Status</th>
+                                <th>Inspect</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/api.js"></script>
+    <script>
+        (() => {
+            const { apiFetch, escapeHtml, statusBadge, formatDate, getExpiryMeta, renderQrPassHtml } = window.FoodShare;
+            const form = document.getElementById("trackForm");
+            const input = document.getElementById("trackCodeInput");
+            const resultCard = document.getElementById("trackResultCard");
+            const historyBody = document.getElementById("historyBody");
+            const STATUS_LABELS = {
+                available: "Available",
+                requested: "Requested",
+                assigned: "Approved",
+                picked_up: "Picked Up",
+                delivered: "Delivered",
+                cancelled: "Cancelled"
+            };
+
+            async function lookup(code) {
+                resultCard.innerHTML = `<p class="muted-text">Checking live database for ${escapeHtml(code)}...</p>`;
+                try {
+                    const data = await apiFetch(`/api/track/${encodeURIComponent(code.trim())}`);
+                    const d = data.donation;
+                    const steps = ["available", "requested", "assigned", "picked_up", "delivered"];
+                    const idx = steps.indexOf(d.status);
+                    resultCard.innerHTML = `
+                        <div class="track-summary">
+                            <div>
+                                <span class="track-code">${escapeHtml(d.tracking_code)}</span>
+                                <h4>${escapeHtml(d.food_name)} (${escapeHtml(d.quantity)})</h4>
+                                <p>Donor: ${escapeHtml(d.donor_name)} • Pickup: ${escapeHtml(d.location)}${d.ngo_name ? " • NGO: " + escapeHtml(d.ngo_name) : ""}${d.volunteer_name ? " • Volunteer: " + escapeHtml(d.volunteer_name) : ""}</p>
+                            </div>
+                            <div>${statusBadge(d.status)}</div>
+                        </div>
+                        ${d.status !== "cancelled" ? renderQrPassHtml(d) : ""}
+                        ${d.status !== "cancelled" ? `
+                        <div class="track-progress" style="margin:20px 0;">
+                            ${steps.map((s, i) => `
+                                <div class="track-step ${i <= idx ? "done" : ""}">
+                                    <span>${i + 1}</span>
+                                    <small>${escapeHtml(STATUS_LABELS[s])}</small>
+                                </div>
+                            `).join("")}
+                        </div>` : ""}
+                        <div class="track-timeline">
+                            ${data.events.map((ev) => `
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-top">
+                                            <strong>${escapeHtml(STATUS_LABELS[ev.status] || ev.status)}</strong>
+                                            <span>${formatDate(ev.created_at)}</span>
+                                        </div>
+                                        <p>${escapeHtml(ev.note)}</p>
+                                        <small>By ${escapeHtml(ev.actor_name)} (${escapeHtml(ev.actor_role)})</small>
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    `;
+                } catch (err) {
+                    resultCard.innerHTML = `<p class="error-box">${escapeHtml(err.message)}</p>`;
+                }
+            }
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                lookup(input.value);
+            });
+
+            document.querySelectorAll(".quick-code").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    input.value = btn.dataset.code;
+                    lookup(btn.dataset.code);
+                });
+            });
+
+            const queryCode = new URLSearchParams(window.location.search).get("code");
+            if (queryCode) input.value = queryCode;
+            lookup(input.value);
+
+            (async () => {
+                if (!historyBody) return;
+                try {
+                    const { donations } = await apiFetch("/api/donations");
+                    historyBody.innerHTML = (donations || []).slice(0, 12).map((d) => {
+                        const exp = getExpiryMeta(d.deadline);
+                        return `
+                            <tr>
+                                <td><strong>${escapeHtml(d.tracking_code)}</strong></td>
+                                <td><strong>${escapeHtml(d.food_name)}</strong><div class="muted-text">${escapeHtml(d.quantity)}</div></td>
+                                <td>${escapeHtml(d.location)}</td>
+                                <td>${escapeHtml(exp.label)}<div class="muted-text">${escapeHtml(exp.badgeText)}</div></td>
+                                <td>${statusBadge(d.status)}</td>
+                                <td><button type="button" class="btn-ghost history-pick" data-code="${escapeHtml(d.tracking_code)}">View QR</button></td>
+                            </tr>
+                        `;
+                    }).join("");
+                    historyBody.querySelectorAll(".history-pick").forEach((btn) => {
+                        btn.addEventListener("click", () => {
+                            input.value = btn.dataset.code;
+                            lookup(btn.dataset.code);
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                        });
+                    });
+                } catch {
+                    historyBody.innerHTML = `<tr><td colspan="6" class="muted-text">Start the server with 'node server.js' to view live donation history.</td></tr>`;
+                }
+            })();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | FoodShare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash-body">
+    <div class="dash-layout">
+        <aside class="dash-sidebar" id="dashSidebar">
+            <div>
+                <a class="brand" href="index.html">
+                    <span class="brand-mark"><img class="brand-logo" src="assets/foodshare-logo.jpg" alt=""></span>
+                    <span>Food<span>Share</span></span>
+                </a>
+                <nav class="sidebar-nav">
+                    <span class="sidebar-label">Dashboards</span>
+                    <a class="sidebar-link" href="donor.html">🍱 Donor Dashboard</a>
+                    <a class="sidebar-link" href="ngo.html">🏢 NGO Dashboard</a>
+                    <a class="sidebar-link" href="volunteer.html">🚚 Volunteer Dashboard</a>
+                    <a class="sidebar-link active" href="admin.html">📊 Admin Dashboard</a>
+                    <span class="sidebar-label">Platform</span>
+                    <a class="sidebar-link" href="track.html">📍 Live Tracking</a>
+                    <a class="sidebar-link" href="index.html">🏠 Homepage</a>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser"></div>
+                <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
+            </div>
+        </aside>
+
+        <div class="dash-content">
+            <header class="dash-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+                    <div>
+                        <span class="section-kicker">Step 5</span>
+                        <h1>Admin Dashboard</h1>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="notif-wrap">
+                        <button type="button" class="notif-btn" id="notifBellBtn" aria-label="Notifications">
+                            🔔<span class="notif-badge" id="notifBadge">0</span>
+                        </button>
+                        <div class="notif-panel" id="notifPanel">
+                            <div class="notif-head">
+                                <strong>Notifications</strong>
+                                <button type="button" id="markAllReadBtn">Mark all read</button>
+                            </div>
+                            <div class="notif-list" id="notifList"></div>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary btn-sm" href="/api/admin/export" id="exportCsvBtn">Export CSV Report</a>
+                </div>
+            </header>
+
+            <main class="dash-main" id="dashMain">
+                <section class="kpi-grid">
+                    <div class="kpi-card"><span>Total Users</span><strong id="kpiUsers">0</strong><small>Donors, NGOs & volunteers</small></div>
+                    <div class="kpi-card"><span>Total Donations</span><strong id="kpiDonations">0</strong><small id="kpiActiveSub">0 active</small></div>
+                    <div class="kpi-card"><span>Verified NGOs</span><strong id="kpiNgos">0</strong><small id="kpiPendingNgos">0 pending approval</small></div>
+                    <div class="kpi-card"><span>Rescue Rate</span><strong id="kpiRate">100%</strong><small id="kpiMealsTotal">0 meals distributed</small></div>
+                </section>
+
+                <section class="dash-grid-equal">
+                    <div class="panel-card">
+                        <div class="panel-head">
+                            <h2>Donations by Category</h2>
+                        </div>
+                        <div class="chart-bars" id="categoryChart"></div>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-head">
+                            <h2>Pipeline Status Analytics</h2>
+                        </div>
+                        <div class="chart-bars" id="statusChart"></div>
+                    </div>
+                </section>
+
+                <section class="panel-card">
+                    <div class="panel-head">
+                        <h2>Platform Management</h2>
+                        <div class="tab-bar" id="adminTabs">
+                            <button type="button" class="tab-btn active" data-tab="donations">Donations</button>
+                            <button type="button" class="tab-btn" data-tab="ngos">NGOs</button>
+                            <button type="button" class="tab-btn" data-tab="users">Users</button>
+                        </div>
+                    </div>
+
+                    <div id="tab-donations" class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Donation ID</th>
+                                    <th>Food &amp; Safety Details</th>
+                                    <th>Donor &amp; Pickup</th>
+                                    <th>NGO &amp; Volunteer</th>
+                                    <th>Status</th>
+                                    <th>Admin Control</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminDonationsBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="tab-ngos" class="table-wrap" style="display:none;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Organization</th>
+                                    <th>Reg #</th>
+                                    <th>District & Capacity</th>
+                                    <th>Meals Distributed</th>
+                                    <th>Status</th>
+                                    <th>Review</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminNgosBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="tab-users" class="table-wrap" style="display:none;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>District</th>
+                                    <th>Status</th>
+                                    <th>Control</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUsersBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

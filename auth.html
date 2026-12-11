@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In & Register | FoodShare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="navbar scrolled">
+        <div class="nav-wrap">
+            <a class="brand" href="index.html">
+                <span class="brand-mark"><img class="brand-logo" src="assets/foodshare-logo.jpg" alt=""></span>
+                <span>Food<span>Share</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="donor.html">Donor</a>
+                <a href="ngo.html">NGO</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="admin.html">Admin</a>
+                <a href="track.html">Track</a>
+            </nav>
+            <a class="nav-cta" href="index.html#donate">Donate Food <span>→</span></a>
+        </div>
+    </header>
+
+    <main class="portal-shell">
+        <div class="auth-grid">
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <span class="section-kicker">Step 6 Integration</span>
+                        <h2>Account Portal</h2>
+                    </div>
+                    <div class="tab-bar">
+                        <button type="button" class="tab-btn active" id="showLoginTab">Sign In</button>
+                        <button type="button" class="tab-btn" id="showRegisterTab">Register</button>
+                    </div>
+                </div>
+
+                <form id="loginForm" class="dash-form">
+                    <label>Email address
+                        <input type="email" id="loginEmail" placeholder="donor@foodshare.org" required>
+                    </label>
+                    <label>Password
+                        <div class="password-field">
+                            <input type="password" id="loginPassword" placeholder="Password123!" required>
+                            <button type="button" class="toggle-pass-btn" id="toggleLoginPass" aria-label="Show password">Show</button>
+                        </div>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Sign In <span>→</span></button>
+
+                    <div class="login-credentials-box" aria-label="Demo login credentials">
+                        <div class="cred-head">
+                            <strong>Demo Login Credentials</strong>
+                            <span>Password: <code>Password123!</code></span>
+                        </div>
+                        <div class="cred-list">
+                            <div class="cred-row">
+                                <div><strong>Donor</strong><span>donor@foodshare.org</span></div>
+                                <div class="cred-actions">
+                                    <button type="button" class="btn-ghost fill-cred-btn" data-email="donor@foodshare.org" data-pass="Password123!">Fill</button>
+                                    <button type="button" class="btn btn-primary btn-sm quick-signin-btn" data-email="donor@foodshare.org" data-pass="Password123!">Sign In</button>
+                                </div>
+                            </div>
+                            <div class="cred-row">
+                                <div><strong>NGO</strong><span>ngo@foodshare.org</span></div>
+                                <div class="cred-actions">
+                                    <button type="button" class="btn-ghost fill-cred-btn" data-email="ngo@foodshare.org" data-pass="Password123!">Fill</button>
+                                    <button type="button" class="btn btn-primary btn-sm quick-signin-btn" data-email="ngo@foodshare.org" data-pass="Password123!">Sign In</button>
+                                </div>
+                            </div>
+                            <div class="cred-row">
+                                <div><strong>Volunteer</strong><span>volunteer@foodshare.org</span></div>
+                                <div class="cred-actions">
+                                    <button type="button" class="btn-ghost fill-cred-btn" data-email="volunteer@foodshare.org" data-pass="Password123!">Fill</button>
+                                    <button type="button" class="btn btn-primary btn-sm quick-signin-btn" data-email="volunteer@foodshare.org" data-pass="Password123!">Sign In</button>
+                                </div>
+                            </div>
+                            <div class="cred-row">
+                                <div><strong>Admin</strong><span>admin@foodshare.org</span></div>
+                                <div class="cred-actions">
+                                    <button type="button" class="btn-ghost fill-cred-btn" data-email="admin@foodshare.org" data-pass="Password123!">Fill</button>
+                                    <button type="button" class="btn btn-primary btn-sm quick-signin-btn" data-email="admin@foodshare.org" data-pass="Password123!">Sign In</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <form id="registerForm" class="dash-form" style="display:none;">
+                    <label>Full name
+                        <input type="text" id="regName" placeholder="Your full name" required>
+                    </label>
+                    <label>Email address
+                        <input type="email" id="regEmail" placeholder="name@example.com" required>
+                    </label>
+                    <label>Account role
+                        <select id="regRole" required>
+                            <option value="donor">Donor (Share surplus food)</option>
+                            <option value="ngo">NGO (Request & distribute food)</option>
+                            <option value="volunteer">Volunteer (Pickup & delivery)</option>
+                        </select>
+                    </label>
+                    <div id="ngoRegFields" style="display:none; flex-direction:column; gap:13px;">
+                        <label>Organization name
+                            <input type="text" id="regOrgName" placeholder="e.g. Sunrise Shelter">
+                        </label>
+                        <label>Registration number
+                            <input type="text" id="regOrgNo" placeholder="e.g. NGO-2026-102">
+                        </label>
+                    </div>
+                    <label>District / City area
+                        <input type="text" id="regDistrict" placeholder="e.g. Central District">
+                    </label>
+                    <label>Phone number
+                        <input type="tel" id="regPhone" placeholder="+1 (555) 000-0000">
+                    </label>
+                    <label>Password (6+ characters)
+                        <input type="password" id="regPassword" minlength="6" placeholder="Create a strong password" required>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Create Account <span>→</span></button>
+                </form>
+            </section>
+
+            <section class="panel-card">
+                <span class="section-kicker">Quick Demo Access</span>
+                <h2 style="font-family:Manrope,sans-serif; margin: 6px 0 8px;">Explore Every Dashboard</h2>
+                <p class="muted-text">Click any role below to sign in instantly with seeded data in the SQLite database (Password: <code>Password123!</code>).</p>
+
+                <div class="demo-cards">
+                    <button type="button" class="demo-btn" data-email="donor@foodshare.org">
+                        <strong>Donor Dashboard</strong>
+                        <span>donor@foodshare.org</span>
+                        <small>Pass: Password123!</small>
+                    </button>
+                    <button type="button" class="demo-btn" data-email="ngo@foodshare.org">
+                        <strong>NGO Dashboard</strong>
+                        <span>ngo@foodshare.org</span>
+                        <small>Pass: Password123!</small>
+                    </button>
+                    <button type="button" class="demo-btn" data-email="volunteer@foodshare.org">
+                        <strong>Volunteer Dashboard</strong>
+                        <span>volunteer@foodshare.org</span>
+                        <small>Pass: Password123!</small>
+                    </button>
+                    <button type="button" class="demo-btn" data-email="admin@foodshare.org">
+                        <strong>Admin Dashboard</strong>
+                        <span>admin@foodshare.org</span>
+                        <small>Pass: Password123!</small>
+                    </button>
+                </div>
+
+                <div id="activeSessionBox" style="margin-top:20px; display:none;" class="track-summary">
+                    <div>
+                        <span class="track-code">Currently Signed In</span>
+                        <h4 id="currentSessionName"></h4>
+                        <p id="currentSessionRole"></p>
+                    </div>
+                    <div class="action-row">
+                        <a id="goMyDashBtn" class="btn btn-primary btn-sm" href="donor.html">Open Dashboard</a>
+                        <button id="portalLogoutBtn" type="button" class="btn-ghost">Sign Out</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

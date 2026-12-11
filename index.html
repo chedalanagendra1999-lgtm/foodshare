@@ -1,0 +1,631 @@
+ 0<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodShare | Sharing Food, Spreading Hope.</title>
+    <meta name="description" content="FoodShare connects restaurants, hotels, individuals and donors with NGOs, volunteers and people in need. Sharing Food, Spreading Hope.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="nav-wrap">
+            <a class="brand" href="#home" aria-label="FoodShare home">
+                <span class="brand-mark"><img class="brand-logo" src="assets/foodshare-logo.jpg" alt=""></span>
+                <span>Food<span>Share</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a class="active" href="#home">Home</a>
+                <a href="#donations">Find Food</a>
+                <a href="donor.html">Donor</a>
+                <a href="ngo.html">NGO</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="#impact">Impact Dashboard</a>
+                <a href="track.html">Track Donation</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="nav-food-pill" href="#donations" aria-label="Browse fresh meals">
+                    <span class="nav-food-thumbs" aria-hidden="true">
+                        <img src="assets/foods/cooked-pasta-trays.jpg" alt="">
+                        <img src="assets/foods/veg-paneer-rice.jpg" alt="">
+                        <img src="assets/foods/fruits-veg-crate.jpg" alt="">
+                    </span>
+                    <span>Fresh Meals</span>
+                </a>
+                <a class="nav-cta" id="navAccountCta" href="auth.html">Sign In <span>→</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-bg" id="heroBg" aria-hidden="true">
+                <img class="hero-bg-img" src="assets/hero-background.jpg" alt="">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-orb hero-orb-one"></div>
+            <div class="hero-orb hero-orb-two"></div>
+            <div class="hero-wrap">
+                <div class="hero-copy">
+                    <div class="eyebrow"><span></span> Sharing Food, Spreading Hope.</div>
+                    <h1>Good Food Deserves<br>a <em id="heroTyped">Second Chance.</em><span class="typed-cursor" aria-hidden="true">|</span></h1>
+                    <p>Reduce food wastage and nourish communities. FoodShare connects restaurants, hotels, and individuals with verified NGOs, volunteers, and people in need.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#donate">Donate Food <span>→</span></a>
+                        <a class="btn btn-outline" href="#donations">Request Food <span>→</span></a>
+                    </div>
+                    <div class="trust-row">
+                        <div class="avatar-stack" aria-hidden="true">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" alt="">
+                        </div>
+                        <div><strong>12,000+</strong><span>people helped this month</span></div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="floating-card floating-card-top">
+                        <span class="card-icon">♥</span>
+                        <div><strong>250+ meals</strong><small>shared today</small></div>
+                    </div>
+                    <div class="floating-card floating-card-bottom">
+                        <span class="pulse-dot"></span>
+                        <div><strong>Active nearby</strong><small>18 community partners</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section reveal" id="about">
+            <div class="container about-wrap">
+                <div class="about-visual">
+                    <img src="assets/community-food-sharing.png" alt="Volunteers sharing fresh surplus food boxes with community families">
+                    <div class="about-badge">
+                        <strong>Zero Waste Mission</strong>
+                        <span>Verified NGOs • Safe Delivery • QR Handover</span>
+                    </div>
+                </div>
+                <div class="about-copy">
+                    <span class="section-kicker">About FoodShare</span>
+                    <h2>Sharing Food, <em>Spreading Hope.</em></h2>
+                    <p>FoodShare connects restaurants, hotels, caterers, and households with verified NGOs and volunteer drivers so surplus nutritious food reaches families instead of landfills.</p>
+                    <div class="mission-vision-grid">
+                        <div class="mv-card">
+                            <strong>Our Mission</strong>
+                            <p>Rescue safe surplus food in real time through smart NGO matching, freshness enforcement, and volunteer logistics.</p>
+                        </div>
+                        <div class="mv-card">
+                            <strong>Our Vision</strong>
+                            <p>Zero-waste cities where every community has timely, dignified access to fresh, wholesome meals.</p>
+                        </div>
+                    </div>
+                    <div class="about-pillars">
+                        <div class="pillar-item">
+                            <span class="pillar-icon">🌱</span>
+                            <div>
+                                <strong>Reduce Food Waste</strong>
+                                <p>Turn surplus meals, bakery items, and fresh produce into immediate community support.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-item">
+                            <span class="pillar-icon">🛡️</span>
+                            <div>
+                                <strong>Safety &amp; Expiry Checks</strong>
+                                <p>Automated storage rules, preparation timestamps, and expiry alerts protect every recipient.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-item">
+                            <span class="pillar-icon">📱</span>
+                            <div>
+                                <strong>Live Tracking &amp; QR Pickup</strong>
+                                <p>Track every donation end-to-end with scannable QR pickup verification codes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-section reveal" id="how-it-works">
+            <div class="container">
+                <div class="section-heading centered">
+                    <span class="section-kicker">How FoodShare works</span>
+                    <h2>A simple act. A <em>lasting impact.</em></h2>
+                    <p>Share safely in three easy steps and help build a hunger-free community.</p>
+                </div>
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <span class="step-number">01</span>
+                        <div class="step-icon">🍱</div>
+                        <h3>List your food</h3>
+                        <p>Add a photo, quantity and collection time for your surplus food.</p>
+                    </article>
+                    <article class="step-card featured">
+                        <span class="step-number">02</span>
+                        <div class="step-icon">📍</div>
+                        <h3>We connect you</h3>
+                        <p>Nearby NGOs and families receive an instant notification.</p>
+                    </article>
+                    <article class="step-card">
+                        <span class="step-number">03</span>
+                        <div class="step-icon">♡</div>
+                        <h3>Share the goodness</h3>
+                        <p>A verified volunteer collects and delivers the food safely.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="donations-section reveal" id="donations">
+            <svg class="floating-leaf floating-leaf-left" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <path d="M22 96C26 52 54 24 98 20C94 64 66 92 22 96Z" fill="#cde8d5"/>
+                <path d="M22 96C48 70 72 46 98 20" stroke="#7fb992" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M46 72C48 58 55 48 68 44" stroke="#7fb992" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="floating-leaf floating-leaf-right" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <path d="M98 96C94 52 66 24 22 20C26 64 54 92 98 96Z" fill="#d9efe0"/>
+                <path d="M98 96C72 70 48 46 22 20" stroke="#8ec49e" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M74 72C72 58 65 48 52 44" stroke="#8ec49e" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="container">
+                <div class="section-heading split-heading">
+                    <div>
+                        <span class="section-kicker">Find Food &amp; Nearby Donations</span>
+                        <h2>Fresh donations <em>near you</em></h2>
+                    </div>
+                    <div class="mode-badge-wrap">
+                        <span class="data-mode-pill" id="dataModeBadge">Checking server...</span>
+                    </div>
+                </div>
+
+                <div class="filter-tabs" aria-label="Filter donations" style="margin-top:16px;">
+                    <button class="filter-tab active" type="button" data-filter="All">All</button>
+                    <button class="filter-tab" type="button" data-filter="Vegetarian">Vegetarian</button>
+                    <button class="filter-tab" type="button" data-filter="Non-Vegetarian">Non-Vegetarian</button>
+                    <button class="filter-tab" type="button" data-filter="Bakery">Bakery</button>
+                    <button class="filter-tab" type="button" data-filter="Fruits & Vegetables">Fruits &amp; Veg</button>
+                    <button class="filter-tab" type="button" data-filter="Packaged Food">Packaged</button>
+                    <button class="filter-tab" type="button" data-filter="Cooked Meals">Cooked Meals</button>
+                </div>
+
+                <div class="donations-toolbar">
+                    <div class="search-box">
+                        <span aria-hidden="true">🔍</span>
+                        <input type="search" id="locationSearchInput" placeholder="Search food or location (e.g. Central District, North Zone, Biryani...)" aria-label="Search food by name or location">
+                    </div>
+                    <div class="location-chips" id="locationChips" aria-label="Filter by district">
+                        <button type="button" class="loc-chip active" data-loc="All">All Areas</button>
+                        <button type="button" class="loc-chip" data-loc="Central District">Central District</button>
+                        <button type="button" class="loc-chip" data-loc="North Zone">North Zone</button>
+                        <button type="button" class="loc-chip" data-loc="South Zone">South Zone</button>
+                        <button type="button" class="loc-chip" data-loc="West Area">West Area</button>
+                        <button type="button" class="loc-chip" data-loc="East End">East End</button>
+                    </div>
+                </div>
+
+                <div class="expiry-alert-bar" id="expiryAlertBar" style="display:none;" role="status">
+                    <div class="expiry-alert-text">
+                        <span class="expiry-pulse" aria-hidden="true"></span>
+                        <strong id="expiryAlertMsg">Donations expiring within 24 hours</strong>
+                    </div>
+                    <button type="button" class="btn-ghost" id="toggleExpiringBtn">Show Expiring Soon</button>
+                </div>
+
+                <div class="food-grid" id="foodList"></div>
+                <div class="center-action">
+                    <button class="btn btn-outline" id="viewAllBtn" type="button">View all donations <span>→</span></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="matching-section reveal" id="ai-matching">
+            <div class="container">
+                <div class="section-heading split-heading">
+                    <div>
+                        <span class="section-kicker">AI-Based Matching</span>
+                        <h2>Smart Food &amp; <em>NGO Recommendations</em></h2>
+                    </div>
+                    <a class="btn btn-outline" href="ngo.html">Open NGO Portal <span>→</span></a>
+                </div>
+                <div class="matching-grid" id="aiMatchList"></div>
+            </div>
+        </section>
+
+        <section class="ngo-section reveal" id="ngos">
+            <div class="container">
+                <div class="section-heading centered">
+                    <span class="section-kicker">Our partners</span>
+                    <h2>Trusted NGOs <em>making it happen</em></h2>
+                </div>
+                <div class="ngo-grid">
+                    <article class="ngo-card">
+                        <div class="ngo-logo green">HF</div>
+                        <div><h3>Hope Foundation</h3><p><span>📍</span> Central District</p></div>
+                        <strong>1,240 meals</strong>
+                    </article>
+                    <article class="ngo-card">
+                        <div class="ngo-logo orange">MS</div>
+                        <div><h3>Meal Serve</h3><p><span>📍</span> North Zone</p></div>
+                        <strong>980 meals</strong>
+                    </article>
+                    <article class="ngo-card">
+                        <div class="ngo-logo blue">CN</div>
+                        <div><h3>Community Nest</h3><p><span>📍</span> South Zone</p></div>
+                        <strong>760 meals</strong>
+                    </article>
+                    <article class="ngo-card">
+                        <div class="ngo-logo pink">KW</div>
+                        <div><h3>Kindness Kitchen</h3><p><span>📍</span> West Area</p></div>
+                        <strong>620 meals</strong>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="impact-section reveal" id="impact">
+            <div class="container impact-wrap">
+                <div class="impact-copy">
+                    <span class="section-kicker light">Impact Dashboard</span>
+                    <h2>Every meal creates<br>a <em>brighter tomorrow.</em></h2>
+                    <p id="impactSubline">Since 2022, our community has turned everyday surplus into meaningful support.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat"><strong data-count="48000" data-format="compact">48K+</strong><span>Total meals donated</span></div>
+                    <div class="stat"><strong data-count="20160" data-format="kg">20.2K kg</strong><span>Food saved</span></div>
+                    <div class="stat"><strong data-count="24500" data-format="compact">24.5K+</strong><span>People helped</span></div>
+                    <div class="stat"><strong data-count="6420" data-format="compact">6.4K+</strong><span>Successful donations</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="donate-section reveal" id="donate">
+            <div class="container donate-wrap">
+                <div class="donate-copy">
+                    <span class="section-kicker">Give with purpose</span>
+                    <h2>Have extra food?<br><em>Let's share it.</em></h2>
+                    <p>It takes less than two minutes to make sure good food reaches someone who needs it.</p>
+                    <ul>
+                        <li><span>✓</span> Safe and verified collection</li>
+                        <li><span>✓</span> Real-time donation tracking</li>
+                        <li><span>✓</span> Connect with trusted local NGOs</li>
+                    </ul>
+                </div>
+                <form class="donation-form" id="donationForm">
+                    <div class="form-heading">
+                        <h3>Donation details</h3>
+                        <span>Step 1 of 1</span>
+                    </div>
+                    <div class="form-row">
+                        <label>Donor name<input type="text" id="donorName" placeholder="Your name" required></label>
+                        <label>Food name<input type="text" id="foodName" placeholder="e.g. Rice & curry" required></label>
+                    </div>
+                    <div class="form-row">
+                        <label>Category
+                            <select id="category" required>
+                                <option value="">Select category</option>
+                                <option value="Vegetarian">Vegetarian</option>
+                                <option value="Non-Vegetarian">Non-Vegetarian</option>
+                                <option value="Bakery">Bakery</option>
+                                <option value="Fruits & Vegetables">Fruits &amp; Vegetables</option>
+                                <option value="Packaged Food">Packaged Food</option>
+                                <option value="Cooked Meals">Cooked Meals</option>
+                            </select>
+                        </label>
+                        <label>Quantity<input type="text" id="quantity" placeholder="e.g. 20 meal boxes" required></label>
+                    </div>
+                    <label>Pickup location<input type="text" id="location" placeholder="Area or full address" required></label>
+                    <div class="form-row">
+                        <label>Preparation date &amp; time<input type="datetime-local" id="preparedAt" required></label>
+                        <label>Safe consumption deadline<input type="datetime-local" id="deadline" required></label>
+                    </div>
+                    <button class="btn btn-primary form-submit" type="submit">Submit donation <span>→</span></button>
+                </form>
+            </div>
+        </section>
+
+        <section class="volunteer-section reveal" id="volunteer">
+            <div class="container volunteer-wrap">
+                <div class="volunteer-photo">
+                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=900&h=700&fit=crop" alt="Volunteers working together in the community">
+                </div>
+                <div class="volunteer-copy">
+                    <span class="section-kicker">Become a volunteer</span>
+                    <h2>Give your time.<br><em>Change a life.</em></h2>
+                    <p>Join our caring network of drivers, coordinators and community helpers.</p>
+                    <form class="volunteer-form" id="volunteerForm">
+                        <input type="text" id="volunteerName" aria-label="Your name" placeholder="Your name" required>
+                        <input type="tel" id="volunteerPhone" aria-label="Phone number" placeholder="Phone number" required>
+                        <button class="btn btn-primary" type="submit">Join the team <span>→</span></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="stories-section reveal" id="stories">
+            <div class="container">
+                <div class="section-heading centered">
+                    <span class="section-kicker">Success stories</span>
+                    <h2>Kindness, <em>shared forward</em></h2>
+                </div>
+                <div class="stories-grid">
+                    <article class="story-card">
+                        <div class="quote-mark">“</div>
+                        <p>FoodShare helped us deliver 80 meal boxes after a family celebration. Nothing went to waste.</p>
+                        <div class="story-person">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Priya S.">
+                            <div><strong>Priya S.</strong><span>Individual donor</span></div>
+                        </div>
+                    </article>
+                    <article class="story-card">
+                        <div class="quote-mark">“</div>
+                        <p>The process is fast and respectful. We now receive fresh supplies exactly when our shelter needs them.</p>
+                        <div class="story-person">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Rahul M.">
+                            <div><strong>Rahul M.</strong><span>NGO coordinator</span></div>
+                        </div>
+                    </article>
+                    <article class="story-card">
+                        <div class="quote-mark">“</div>
+                        <p>I joined as a volunteer last year. Every pickup reminds me that small actions can make a real difference.</p>
+                        <div class="story-person">
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&h=100&fit=crop" alt="Anita K.">
+                            <div><strong>Anita K.</strong><span>Community volunteer</span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews-section reveal" id="reviews">
+            <div class="container reviews-wrap">
+                <div class="reviews-list-col">
+                    <div class="section-heading">
+                        <span class="section-kicker">Reviews &amp; Feedback</span>
+                        <h2>What our community <em>says</em></h2>
+                        <p>Real experiences from donors, NGOs, and volunteer drivers using FoodShare.</p>
+                    </div>
+                    <div class="reviews-grid" id="reviewsList"></div>
+                </div>
+                <form class="donation-form review-form" id="reviewForm">
+                    <div class="form-heading">
+                        <h3>Share your feedback</h3>
+                        <span>Verified ratings</span>
+                    </div>
+                    <div class="form-row">
+                        <label>Your name<input type="text" id="reviewName" placeholder="Your name" required></label>
+                        <label>Your role
+                            <select id="reviewRole">
+                                <option value="Food Donor">Food Donor</option>
+                                <option value="NGO Partner">NGO Partner</option>
+                                <option value="Volunteer Driver">Volunteer Driver</option>
+                                <option value="Community Recipient">Community Recipient</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>Rating
+                        <select id="reviewRating">
+                            <option value="5">★★★★★ — Excellent (5/5)</option>
+                            <option value="4">★★★★☆ — Very Good (4/5)</option>
+                            <option value="3">★★★☆☆ — Good (3/5)</option>
+                            <option value="2">★★☆☆☆ — Fair (2/5)</option>
+                            <option value="1">★☆☆☆☆ — Needs Improvement (1/5)</option>
+                        </select>
+                    </label>
+                    <label>Your review
+                        <textarea id="reviewComment" rows="3" placeholder="Tell us about your food donation or pickup experience..." required></textarea>
+                    </label>
+                    <button class="btn btn-primary form-submit" type="submit">Submit Feedback <span>→</span></button>
+                </form>
+            </div>
+        </section>
+
+        <section class="safety-section reveal" id="safety">
+            <div class="container">
+                <div class="section-heading centered">
+                    <span class="section-kicker">Food safety guidelines</span>
+                    <h2>Freshness &amp; hygiene <em>at every step.</em></h2>
+                    <p>Strict quality checks ensure every meal donated on FoodShare reaches families safely.</p>
+                </div>
+                <div class="safety-grid">
+                    <article class="safety-card">
+                        <div class="safety-icon">🧼</div>
+                        <h3>Clean Hygiene Standards</h3>
+                        <p>Only untouched, freshly cooked meals or intact unopened items are accepted. Half-eaten or spoiled food is never listed.</p>
+                    </article>
+                    <article class="safety-card">
+                        <div class="safety-icon">📦</div>
+                        <h3>Food-Grade Packaging</h3>
+                        <p>Pack items in clean, covered, leak-proof containers or sealed boxes with allergen notes (nuts, dairy, gluten) clearly marked.</p>
+                    </article>
+                    <article class="safety-card">
+                        <div class="safety-icon">🌡️</div>
+                        <h3>Temperature &amp; Storage</h3>
+                        <p>Room-temperature cooked meals must be collected within 4–6 hours; refrigerated meals within 48 hours; frozen items within 30 days.</p>
+                    </article>
+                    <article class="safety-card">
+                        <div class="safety-icon">⏳</div>
+                        <h3>Expiry &amp; QR Verification</h3>
+                        <p>Listings enforce valid collection deadlines, trigger automatic expiry alerts, and verify volunteer handover via QR pickup codes.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section reveal" id="faq">
+            <div class="container faq-wrap">
+                <div class="faq-intro">
+                    <span class="section-kicker">FAQ</span>
+                    <h2>Frequently asked <em>questions</em></h2>
+                    <p>Everything donors, NGOs, and volunteers need to know before sharing or claiming food.</p>
+                    <a class="btn btn-outline" href="#contact-us">Ask our support team <span>→</span></a>
+                </div>
+                <div class="faq-list" id="faqList">
+                    <article class="faq-item open">
+                        <button type="button" class="faq-question" aria-expanded="true">
+                            <span>Who can donate surplus food on FoodShare?</span>
+                            <span class="faq-chevron" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Restaurants, caterers, bakeries, grocery stores, event organizers, and households with safe surplus food can submit a donation in under two minutes from the homepage or Donor Dashboard.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>How do you verify food freshness and safety?</span>
+                            <span class="faq-chevron" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Donors record preparation time, storage type (Room Temperature, Refrigerated, or Frozen), allergens, and a safe collection deadline. Our platform automatically rejects expired or unsafe time windows and alerts NGOs when items are expiring soon.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>How does QR code pickup verification work?</span>
+                            <span class="faq-chevron" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Every donation generates a unique tracking code and QR Pickup Pass in the Live Tracker and Donor Dashboard. Volunteers verify that QR token during collection so every handover is authenticated and logged.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>How do NGOs request available food nearby?</span>
+                            <span class="faq-chevron" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Registered NGOs can filter donations by category or search by location on the homepage or NGO Dashboard, click <strong>Request Food</strong>, and receive instant volunteer dispatch updates.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Is there any fee to use FoodShare?</span>
+                            <span class="faq-chevron" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No. FoodShare is completely free for donors, verified NGOs, and community volunteers.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section reveal" id="contact-us">
+            <div class="container contact-wrap">
+                <div class="contact-copy">
+                    <span class="section-kicker">Help &amp; Support</span>
+                    <h2>Need help or want<br>to <em>report an issue?</em></h2>
+                    <p>Reach out to our coordination team for bulk event pickups, NGO onboarding, volunteer inquiries, or food safety problem reports.</p>
+                    <div class="report-quick-actions" aria-label="Quick problem report">
+                        <button type="button" class="loc-chip report-preset-btn" data-topic="Food Safety Report">⚠️ Report Unsafe / Expired Food</button>
+                        <button type="button" class="loc-chip report-preset-btn" data-topic="Pickup Delay Report">🚚 Report Pickup Delay</button>
+                        <button type="button" class="loc-chip report-preset-btn" data-topic="Technical Issue">🛠️ Report App Problem</button>
+                    </div>
+                    <div class="contact-cards">
+                        <div class="contact-info-card">
+                            <span>📧</span>
+                            <div><strong>Email Support</strong><p>hello@foodshare.org</p></div>
+                        </div>
+                        <div class="contact-info-card">
+                            <span>📞</span>
+                            <div><strong>24/7 Rescue Helpline</strong><p>+1 (555) 240-1120</p></div>
+                        </div>
+                        <div class="contact-info-card">
+                            <span>📍</span>
+                            <div><strong>Central Community Hub</strong><p>42 Crescent Ave, Central District • 7:00 AM – 10:00 PM</p></div>
+                        </div>
+                    </div>
+                </div>
+                <form class="donation-form contact-form" id="contactForm">
+                    <div class="form-heading">
+                        <h3>Send us a message</h3>
+                        <span>Replies within 2 hours</span>
+                    </div>
+                    <div class="form-row">
+                        <label>Your name<input type="text" id="contactName" placeholder="Full name" required></label>
+                        <label>Email address<input type="email" id="contactEmail" placeholder="you@example.com" required></label>
+                    </div>
+                    <label>Topic
+                        <select id="contactTopic">
+                            <option value="General Inquiry">General Inquiry</option>
+                            <option value="Bulk Food Donation">Bulk / Event Food Donation</option>
+                            <option value="NGO Partnership">NGO Partnership</option>
+                            <option value="Volunteer Support">Volunteer Support</option>
+                            <option value="Food Safety Report">Food Safety Report</option>
+                            <option value="Pickup Delay Report">Pickup Delay Report</option>
+                            <option value="Technical Issue">Technical / App Problem</option>
+                        </select>
+                    </label>
+                    <label>Message
+                        <textarea id="contactMessage" rows="4" placeholder="How can our team help you?" required></textarea>
+                    </label>
+                    <button class="btn btn-primary form-submit" type="submit">Send Message <span>→</span></button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container footer-top">
+            <div class="footer-brand">
+                <a class="brand footer-logo" href="#home"><span class="brand-mark"><img class="brand-logo" src="assets/foodshare-logo.jpg" alt=""></span><span>Food<span>Share</span></span></a>
+                <p>Connecting surplus food with people who need it. Together, we can end hunger and reduce waste.</p>
+                <div class="socials">
+                    <a href="#contact-us" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="#contact-us" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg>
+                    </a>
+                    <a href="#contact-us" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M6.5 8.5A1.8 1.8 0 1 1 6.5 5a1.8 1.8 0 0 1 0 3.5zM5 10h3v9H5v-9zm5.5 0H13v1.3h.1c.4-.8 1.5-1.6 3-1.6 3.2 0 3.9 2.1 3.9 4.8V19h-3v-3.9c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V19h-3v-9z"/></svg>
+                    </a>
+                    <a href="#contact-us" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8zM10 15.2V8.8l5.4 3.2L10 15.2z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#about">About FoodShare</a>
+                <a href="#donations">Available Food</a>
+                <a href="#safety">Safety Guidelines</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="footer-links">
+                <h3>Dashboards</h3>
+                <a href="donor.html">Donor Dashboard</a>
+                <a href="ngo.html">NGO Dashboard</a>
+                <a href="volunteer.html">Volunteer Dashboard</a>
+                <a href="admin.html">Admin Dashboard</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Platform &amp; Support</h3>
+                <a href="track.html">Live QR Tracking</a>
+                <a href="auth.html">Sign In / Register</a>
+                <p>hello@foodshare.org</p>
+                <p>+1 (555) 240-1120</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© 2026 FoodShare. All rights reserved.</p>
+            <div><a href="#safety">Safety Policy</a><a href="#contact-us">Support</a></div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

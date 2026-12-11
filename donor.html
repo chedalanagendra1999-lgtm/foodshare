@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard | FoodShare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash-body">
+    <div class="dash-layout">
+        <aside class="dash-sidebar" id="dashSidebar">
+            <div>
+                <a class="brand" href="index.html">
+                    <span class="brand-mark"><img class="brand-logo" src="assets/foodshare-logo.jpg" alt=""></span>
+                    <span>Food<span>Share</span></span>
+                </a>
+                <nav class="sidebar-nav">
+                    <span class="sidebar-label">Dashboards</span>
+                    <a class="sidebar-link active" href="donor.html">🍱 Donor Dashboard</a>
+                    <a class="sidebar-link" href="ngo.html">🏢 NGO Dashboard</a>
+                    <a class="sidebar-link" href="volunteer.html">🚚 Volunteer Dashboard</a>
+                    <a class="sidebar-link" href="admin.html">📊 Admin Dashboard</a>
+                    <span class="sidebar-label">Platform</span>
+                    <a class="sidebar-link" href="track.html">📍 Live Tracking</a>
+                    <a class="sidebar-link" href="index.html">🏠 Homepage</a>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser"></div>
+                <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
+            </div>
+        </aside>
+
+        <div class="dash-content">
+            <header class="dash-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+                    <div>
+                        <span class="section-kicker">Step 2</span>
+                        <h1>Donor Dashboard</h1>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="notif-wrap">
+                        <button type="button" class="notif-btn" id="notifBellBtn" aria-label="Notifications">
+                            🔔<span class="notif-badge" id="notifBadge">0</span>
+                        </button>
+                        <div class="notif-panel" id="notifPanel">
+                            <div class="notif-head">
+                                <strong>Notifications</strong>
+                                <button type="button" id="markAllReadBtn">Mark all read</button>
+                            </div>
+                            <div class="notif-list" id="notifList"></div>
+                        </div>
+                    </div>
+                    <a class="btn btn-outline btn-sm" href="track.html">Track Code</a>
+                </div>
+            </header>
+
+            <main class="dash-main" id="dashMain">
+                <section class="kpi-grid">
+                    <div class="kpi-card"><span>Total Donations</span><strong id="kpiTotal">0</strong><small>All submitted listings</small></div>
+                    <div class="kpi-card"><span>Active / In Progress</span><strong id="kpiActive">0</strong><small>Available, requested, or in transit</small></div>
+                    <div class="kpi-card"><span>Completed Deliveries</span><strong id="kpiDelivered">0</strong><small>Reached partner NGOs</small></div>
+                    <div class="kpi-card"><span>Cancellation Rate</span><strong id="kpiCancelled">0</strong><small>Cancelled listings</small></div>
+                </section>
+
+                <section class="dash-stack">
+                    <div class="panel-card donation-studio">
+                        <div class="studio-head">
+                            <div>
+                                <span class="studio-kicker">Verified Food Listing</span>
+                                <h2>New Food Donation</h2>
+                                <p class="muted-text">Share surplus food safely. Provide preparation timing, storage conditions, allergens, and pickup details for partner NGOs.</p>
+                            </div>
+                            <div class="safety-badge safe" id="safetyHeaderBadge">
+                                <span>✓</span>
+                                <strong id="safetyHeaderText">Food Safety Ready</strong>
+                            </div>
+                        </div>
+
+                        <div id="submissionSuccessBanner" class="success-banner" hidden>
+                            <div class="success-banner-main">
+                                <span class="success-icon">✓</span>
+                                <div>
+                                    <strong>Donation Published! Unique Donation ID: <span id="createdTrackingCode" class="code-chip">FS-1006</span></strong>
+                                    <p id="createdSummaryText">Your food donation is now visible to verified NGOs and volunteers.</p>
+                                </div>
+                            </div>
+                            <div class="action-row">
+                                <button type="button" class="btn-ghost" id="copyTrackingCodeBtn">Copy ID</button>
+                                <button type="button" class="btn btn-primary btn-sm" id="trackCreatedBtn">Track Donation →</button>
+                            </div>
+                        </div>
+
+                        <form id="donorCreateForm" class="donation-pro-form" novalidate>
+                            <div class="donation-pro-grid">
+                                <div class="form-column">
+                                    <div class="form-section-box">
+                                        <div class="form-section-title">
+                                            <span class="step-pill">01</span>
+                                            <h3>Food Details &amp; Photo</h3>
+                                        </div>
+
+                                        <div class="field-group">
+                                            <label for="foodName">Food Item Name <span class="req">*</span></label>
+                                            <input type="text" id="foodName" maxlength="120" placeholder="e.g. Fresh Vegetable Biryani &amp; Dal Trays" required>
+                                            <small class="field-hint">Use a clear, descriptive dish or food item name (min 3 characters).</small>
+                                            <small class="field-error" id="err-foodName"></small>
+                                        </div>
+
+                                        <div class="field-row-2">
+                                            <div class="field-group">
+                                                <label for="category">Food Category <span class="req">*</span></label>
+                                                <select id="category" required>
+                                                    <option value="">Select category</option>
+                                                    <option value="Vegetarian">Vegetarian</option>
+                                                    <option value="Non-Vegetarian">Non-Vegetarian</option>
+                                                    <option value="Bakery">Bakery</option>
+                                                    <option value="Fruits &amp; Vegetables">Fruits &amp; Vegetables</option>
+                                                    <option value="Packaged Food">Packaged Food</option>
+                                                    <option value="Cooked Meals">Cooked Meals</option>
+                                                </select>
+                                                <small class="field-error" id="err-category"></small>
+                                            </div>
+
+                                            <div class="field-group">
+                                                <label for="servingsCount">Quantity / Number of Servings <span class="req">*</span></label>
+                                                <div class="quantity-combo">
+                                                    <input type="number" id="servingsCount" min="1" max="5000" placeholder="e.g. 30" required>
+                                                    <select id="servingsUnit" aria-label="Serving unit">
+                                                        <option value="servings">servings</option>
+                                                        <option value="meal boxes">meal boxes</option>
+                                                        <option value="plates">plates</option>
+                                                        <option value="packs">packs</option>
+                                                        <option value="kg">kg</option>
+                                                        <option value="trays">trays</option>
+                                                    </select>
+                                                </div>
+                                                <small class="field-hint">Approximate servings or packages available.</small>
+                                                <small class="field-error" id="err-quantity"></small>
+                                            </div>
+                                        </div>
+
+                                        <div class="field-group">
+                                            <label for="foodImageInput">Food Image Upload with Preview</label>
+                                            <input type="file" id="foodImageInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                                            <div class="upload-dropzone" id="imageDropzone" tabindex="0" role="button" aria-label="Upload food image">
+                                                <div class="upload-empty" id="uploadEmptyState">
+                                                    <span class="upload-icon">📷</span>
+                                                    <strong>Click to upload or drag &amp; drop food photo</strong>
+                                                    <span>PNG, JPG, WEBP, or GIF (max 3 MB) • Optional fallback photo used if skipped</span>
+                                                </div>
+                                                <div class="upload-preview" id="imagePreviewBox" hidden>
+                                                    <img id="foodImagePreview" src="" alt="Food donation preview">
+                                                    <div class="upload-preview-meta">
+                                                        <strong id="imageFileName">photo.jpg</strong>
+                                                        <span id="imageFileSize">0 KB</span>
+                                                        <div class="action-row" style="margin-top:8px;">
+                                                            <button type="button" class="btn-ghost btn-sm" id="changeImageBtn">Change Photo</button>
+                                                            <button type="button" class="btn-danger-soft btn-sm" id="removeImageBtn">Remove</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <small class="field-error" id="err-foodImage"></small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-column">
+                                    <div class="form-section-box">
+                                        <div class="form-section-title">
+                                            <span class="step-pill">02</span>
+                                            <h3>Food Safety &amp; Storage</h3>
+                                        </div>
+
+                                        <div class="field-group">
+                                            <label>Storage Type <span class="req">*</span></label>
+                                            <div class="storage-options" id="storageOptions" role="radiogroup" aria-label="Storage Type">
+                                                <label class="storage-card active">
+                                                    <input type="radio" name="storageType" value="Room Temperature" checked>
+                                                    <span class="storage-icon">🌡️</span>
+                                                    <strong>Room Temperature</strong>
+                                                    <small>Best within 4–6 hrs</small>
+                                                </label>
+                                                <label class="storage-card">
+                                                    <input type="radio" name="storageType" value="Refrigerated">
+                                                    <span class="storage-icon">❄️</span>
+                                                    <strong>Refrigerated</strong>
+                                                    <small>Chilled 2°C – 5°C</small>
+                                                </label>
+                                                <label class="storage-card">
+                                                    <input type="radio" name="storageType" value="Frozen">
+                                                    <span class="storage-icon">🧊</span>
+                                                    <strong>Frozen</strong>
+                                                    <small>Stored below -18°C</small>
+                                                </label>
+                                            </div>
+                                            <small class="field-error" id="err-storageType"></small>
+                                        </div>
+
+                                        <div class="field-row-2">
+                                            <div class="field-group">
+                                                <label for="preparedAt">Food Preparation Date &amp; Time <span class="req">*</span></label>
+                                                <input type="datetime-local" id="preparedAt" required>
+                                                <small class="field-hint">When the food was cooked or packed.</small>
+                                                <small class="field-error" id="err-preparedAt"></small>
+                                            </div>
+                                            <div class="field-group">
+                                                <label for="deadline">Safe Collection Deadline <span class="req">*</span></label>
+                                                <input type="datetime-local" id="deadline" required>
+                                                <small class="field-hint">Must be after prep time &amp; in the future.</small>
+                                                <small class="field-error" id="err-deadline"></small>
+                                            </div>
+                                        </div>
+
+                                        <div class="safety-callout" id="safetyBanner">
+                                            <span class="safety-dot"></span>
+                                            <p id="safetyBannerText">Checking food safety window...</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-section-box">
+                                        <div class="form-section-title">
+                                            <span class="step-pill">03</span>
+                                            <h3>Pickup Location &amp; Contact</h3>
+                                        </div>
+
+                                        <div class="field-row-2">
+                                            <div class="field-group">
+                                                <label for="pickupAddress">Pickup Address <span class="req">*</span></label>
+                                                <input type="text" id="pickupAddress" maxlength="160" placeholder="e.g. 14 Park Lane, Building B" required>
+                                                <small class="field-error" id="err-pickupAddress"></small>
+                                            </div>
+                                            <div class="field-group">
+                                                <label for="district">District <span class="req">*</span></label>
+                                                <input type="text" id="district" list="districtSuggestions" maxlength="80" placeholder="e.g. Central District" required>
+                                                <datalist id="districtSuggestions">
+                                                    <option value="Central District"></option>
+                                                    <option value="North Zone"></option>
+                                                    <option value="South Zone"></option>
+                                                    <option value="West Area"></option>
+                                                    <option value="East District"></option>
+                                                </datalist>
+                                                <small class="field-error" id="err-district"></small>
+                                            </div>
+                                        </div>
+
+                                        <div class="field-group">
+                                            <label for="donorPhone">Donor Contact Number <span class="req">*</span></label>
+                                            <input type="tel" id="donorPhone" maxlength="25" placeholder="e.g. +1 (555) 210-4411" required>
+                                            <small class="field-hint">Used by the assigned NGO or volunteer for pickup coordination.</small>
+                                            <small class="field-error" id="err-donorPhone"></small>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-section-box">
+                                        <div class="form-section-title">
+                                            <span class="step-pill">04</span>
+                                            <h3>Allergens &amp; Handling Notes</h3>
+                                        </div>
+
+                                        <div class="field-group">
+                                            <label for="allergens">Allergens Information <span class="req">*</span></label>
+                                            <div class="allergen-chips" id="allergenChips">
+                                                <button type="button" class="chip-btn" data-allergen="None">None (Allergen-Free)</button>
+                                                <button type="button" class="chip-btn" data-allergen="Dairy">Dairy</button>
+                                                <button type="button" class="chip-btn" data-allergen="Nuts">Tree Nuts</button>
+                                                <button type="button" class="chip-btn" data-allergen="Peanuts">Peanuts</button>
+                                                <button type="button" class="chip-btn" data-allergen="Gluten">Gluten / Wheat</button>
+                                                <button type="button" class="chip-btn" data-allergen="Soy">Soy</button>
+                                                <button type="button" class="chip-btn" data-allergen="Eggs">Eggs</button>
+                                                <button type="button" class="chip-btn" data-allergen="Shellfish">Shellfish</button>
+                                                <button type="button" class="chip-btn" data-allergen="Sesame">Sesame</button>
+                                            </div>
+                                            <input type="text" id="allergens" maxlength="160" placeholder="Select chips above or type allergens (e.g. Dairy, Gluten, or None)" required>
+                                            <small class="field-error" id="err-allergens"></small>
+                                        </div>
+
+                                        <div class="field-group">
+                                            <div class="label-between">
+                                                <label for="notes">Handling or Dietary Notes</label>
+                                                <span class="char-counter" id="notesCounter">0 / 500</span>
+                                            </div>
+                                            <textarea id="notes" rows="2" maxlength="500" placeholder="Optional: packed in sealed thermal containers, halal/jain, call on arrival at side gate"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="formErrorBox" class="error-box" hidden></div>
+
+                            <div class="studio-footer">
+                                <span class="muted-text">A unique Donation ID (e.g. <code>FS-1006</code>) is generated automatically upon submission.</span>
+                                <div class="action-row">
+                                    <button type="button" class="btn-ghost" id="resetDonationFormBtn">Clear Form</button>
+                                    <button type="submit" class="btn btn-primary" id="submitDonationBtn">Submit Food Donation <span>→</span></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-head">
+                            <h2>Donation History</h2>
+                            <div class="tab-bar" id="donorFilterTabs">
+                                <button type="button" class="tab-btn active" data-status="all">All</button>
+                                <button type="button" class="tab-btn" data-status="available">Available</button>
+                                <button type="button" class="tab-btn" data-status="requested">Requested</button>
+                                <button type="button" class="tab-btn" data-status="delivered">Delivered</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Donation ID</th>
+                                        <th>Food &amp; Safety Details</th>
+                                        <th>Pickup Location</th>
+                                        <th>Partner / Volunteer</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="donorHistoryBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/api.js"></script>
+    <script src="js/donor.js"></script>
+</body>
+</html>

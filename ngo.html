@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Dashboard | FoodShare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash-body">
+    <div class="dash-layout">
+        <aside class="dash-sidebar" id="dashSidebar">
+            <div>
+                <a class="brand" href="index.html">
+                    <span class="brand-mark"><img class="brand-logo" src="assets/foodshare-logo.jpg" alt=""></span>
+                    <span>Food<span>Share</span></span>
+                </a>
+                <nav class="sidebar-nav">
+                    <span class="sidebar-label">Dashboards</span>
+                    <a class="sidebar-link" href="donor.html">🍱 Donor Dashboard</a>
+                    <a class="sidebar-link active" href="ngo.html">🏢 NGO Dashboard</a>
+                    <a class="sidebar-link" href="volunteer.html">🚚 Volunteer Dashboard</a>
+                    <a class="sidebar-link" href="admin.html">📊 Admin Dashboard</a>
+                    <span class="sidebar-label">Platform</span>
+                    <a class="sidebar-link" href="track.html">📍 Live Tracking</a>
+                    <a class="sidebar-link" href="index.html">🏠 Homepage</a>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser"></div>
+                <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
+            </div>
+        </aside>
+
+        <div class="dash-content">
+            <header class="dash-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+                    <div>
+                        <span class="section-kicker">Step 3</span>
+                        <h1>NGO Dashboard</h1>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="notif-wrap">
+                        <button type="button" class="notif-btn" id="notifBellBtn" aria-label="Notifications">
+                            🔔<span class="notif-badge" id="notifBadge">0</span>
+                        </button>
+                        <div class="notif-panel" id="notifPanel">
+                            <div class="notif-head">
+                                <strong>Notifications</strong>
+                                <button type="button" id="markAllReadBtn">Mark all read</button>
+                            </div>
+                            <div class="notif-list" id="notifList"></div>
+                        </div>
+                    </div>
+                    <a class="btn btn-outline btn-sm" href="track.html">Track Code</a>
+                </div>
+            </header>
+
+            <main class="dash-main" id="dashMain">
+                <section class="kpi-grid">
+                    <div class="kpi-card"><span>Verification Status</span><strong id="kpiNgoStatus">—</strong><small id="kpiOrgName">Organization profile</small></div>
+                    <div class="kpi-card"><span>Available Surplus</span><strong id="kpiAvailable">0</strong><small>Ready to request now</small></div>
+                    <div class="kpi-card"><span>Active Requests</span><strong id="kpiRequests">0</strong><small>Pending & in transit</small></div>
+                    <div class="kpi-card"><span>Meals Distributed</span><strong id="kpiMeals">0</strong><small>Total community impact</small></div>
+                </section>
+
+                <section class="dash-grid-2">
+                    <div class="panel-card">
+                        <div class="panel-head">
+                            <h2>NGO Registration & Profile</h2>
+                            <span id="ngoStatusBadge"></span>
+                        </div>
+                        <form id="ngoProfileForm" class="dash-form">
+                            <label>Organization name
+                                <input type="text" id="orgName" placeholder="e.g. Hope Foundation" required>
+                            </label>
+                            <label>Government / Charity Registration #
+                                <input type="text" id="regNo" placeholder="e.g. NGO-2026-102" required>
+                            </label>
+                            <label>District
+                                <input type="text" id="ngoDistrict" placeholder="e.g. Central District" required>
+                            </label>
+                            <label>Drop-off address
+                                <input type="text" id="ngoAddress" placeholder="Full street address" required>
+                            </label>
+                            <label>Daily meal capacity
+                                <input type="number" id="ngoCapacity" min="10" value="200" required>
+                            </label>
+                            <label>Contact phone
+                                <input type="tel" id="ngoPhone" placeholder="+1 (555) 000-0000" required>
+                            </label>
+                            <button type="submit" class="btn btn-primary">Save NGO Registration <span>→</span></button>
+                        </form>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-head">
+                            <h2>Available Food Donations</h2>
+                            <div class="tab-bar" id="ngoCategoryTabs">
+                                <button type="button" class="tab-btn active" data-category="All">All</button>
+                                <button type="button" class="tab-btn" data-category="Vegetarian">Vegetarian</button>
+                                <button type="button" class="tab-btn" data-category="Non-Vegetarian">Non-Vegetarian</button>
+                                <button type="button" class="tab-btn" data-category="Bakery">Bakery</button>
+                                <button type="button" class="tab-btn" data-category="Fruits & Vegetables">Fruits &amp; Vegetables</button>
+                                <button type="button" class="tab-btn" data-category="Packaged Food">Packaged Food</button>
+                                <button type="button" class="tab-btn" data-category="Cooked Meals">Cooked Meals</button>
+                            </div>
+                        </div>
+                        <div style="margin-bottom:14px;">
+                            <input type="search" id="ngoLocationSearch" placeholder="Filter by location or food name (e.g. Central District, Pasta...)"
+                                style="width:100%; height:40px; border:1px solid var(--line); border-radius:8px; padding:0 12px; font-size:13px;">
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Donation ID</th>
+                                        <th>Food &amp; Safety Details</th>
+                                        <th>Pickup Location</th>
+                                        <th>Donor &amp; Contact</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="availableDonationsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel-card">
+                    <div class="panel-head">
+                        <div>
+                            <span class="section-kicker">AI Smart Matching</span>
+                            <h2>Top Recommended Donations For Your District</h2>
+                        </div>
+                    </div>
+                    <div class="matching-grid" id="ngoAiMatches" style="margin-top:12px;"></div>
+                </section>
+
+                <section class="panel-card">
+                    <div class="panel-head">
+                        <h2>My Food Requests & Incoming Deliveries</h2>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Food Item</th>
+                                    <th>Requested Qty</th>
+                                    <th>Volunteer</th>
+                                    <th>Request Status</th>
+                                    <th>Delivery Status</th>
+                                    <th>Track</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ngoRequestsBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/api.js"></script>
+    <script src="js/ngo.js"></script>
+</body>
+</html>

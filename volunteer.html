@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard | FoodShare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash-body">
+    <div class="dash-layout">
+        <aside class="dash-sidebar" id="dashSidebar">
+            <div>
+                <a class="brand" href="index.html">
+                    <span class="brand-mark"><img class="brand-logo" src="assets/foodshare-logo.jpg" alt=""></span>
+                    <span>Food<span>Share</span></span>
+                </a>
+                <nav class="sidebar-nav">
+                    <span class="sidebar-label">Dashboards</span>
+                    <a class="sidebar-link" href="donor.html">🍱 Donor Dashboard</a>
+                    <a class="sidebar-link" href="ngo.html">🏢 NGO Dashboard</a>
+                    <a class="sidebar-link active" href="volunteer.html">🚚 Volunteer Dashboard</a>
+                    <a class="sidebar-link" href="admin.html">📊 Admin Dashboard</a>
+                    <span class="sidebar-label">Platform</span>
+                    <a class="sidebar-link" href="track.html">📍 Live Tracking</a>
+                    <a class="sidebar-link" href="index.html">🏠 Homepage</a>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser"></div>
+                <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
+            </div>
+        </aside>
+
+        <div class="dash-content">
+            <header class="dash-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+                    <div>
+                        <span class="section-kicker">Step 4</span>
+                        <h1>Volunteer Dashboard</h1>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="notif-wrap">
+                        <button type="button" class="notif-btn" id="notifBellBtn" aria-label="Notifications">
+                            🔔<span class="notif-badge" id="notifBadge">0</span>
+                        </button>
+                        <div class="notif-panel" id="notifPanel">
+                            <div class="notif-head">
+                                <strong>Notifications</strong>
+                                <button type="button" id="markAllReadBtn">Mark all read</button>
+                            </div>
+                            <div class="notif-list" id="notifList"></div>
+                        </div>
+                    </div>
+                    <a class="btn btn-outline btn-sm" href="track.html">Track Code</a>
+                </div>
+            </header>
+
+            <main class="dash-main" id="dashMain">
+                <section class="kpi-grid">
+                    <div class="kpi-card"><span>Open Pickup Missions</span><strong id="kpiOpen">0</strong><small>Ready for volunteer claim</small></div>
+                    <div class="kpi-card"><span>Assigned Pickups</span><strong id="kpiAssigned">0</strong><small>Scheduled for collection</small></div>
+                    <div class="kpi-card"><span>In Transit</span><strong id="kpiInTransit">0</strong><small>Picked up & en route</small></div>
+                    <div class="kpi-card"><span>Completed Deliveries</span><strong id="kpiDone">0</strong><small>Safely delivered</small></div>
+                </section>
+
+                <section class="panel-card">
+                    <div class="panel-head">
+                        <h2>Available Pickup Missions</h2>
+                        <span class="muted-text">Accept a mission to start pickup and delivery tracking</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Food & Quantity</th>
+                                    <th>Pickup Location</th>
+                                    <th>Destination NGO</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="openMissionsBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel-card">
+                    <div class="panel-head">
+                        <h2>My Pickup & Delivery Management</h2>
+                        <div class="tab-bar" id="volFilterTabs">
+                            <button type="button" class="tab-btn active" data-filter="active">Active Missions</button>
+                            <button type="button" class="tab-btn" data-filter="delivered">Completed</button>
+                            <button type="button" class="tab-btn" data-filter="all">All</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Food & Donor</th>
+                                    <th>Pickup → NGO</th>
+                                    <th>Status</th>
+                                    <th>Manage Delivery</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myMissionsBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/api.js"></script>
+    <script src="js/volunteer.js"></script>
+</body>
+</html>
